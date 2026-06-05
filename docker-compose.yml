@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: datedb
+      POSTGRES_USER: dateuser
+      POSTGRES_PASSWORD: datepass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dateuser -d datedb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: datedb
+      DB_USER: dateuser
+      DB_PASSWORD: datepass
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

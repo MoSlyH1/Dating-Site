@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Little Question for You 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- floating hearts atmosphere -->
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main class="stage">
+    <div class="card" id="card">
+
+      <!-- progress dots -->
+      <div class="dots" id="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <!-- Q1 -->
+      <section class="step active" data-step="1">
+        <div class="emoji">💌</div>
+        <h1>Will you go on a date with me?</h1>
+        <div class="answers">
+          <button class="btn btn-yes" data-answer="yes">Yes <span>💕</span></button>
+          <button class="btn btn-no" id="noBtn">No</button>
+        </div>
+        <p class="hint" id="hint1">(go on, you know you want to)</p>
+      </section>
+
+      <!-- Q2 -->
+      <section class="step" data-step="2">
+        <div class="emoji">🍕</div>
+        <h1>What do you like to eat on our date?</h1>
+        <div class="answers">
+          <button class="btn btn-yes" data-answer="Pizza">Pizza <span>🍕</span></button>
+          <button class="btn btn-dead" data-dead="mjadara">Mjadara <span>🫘</span></button>
+        </div>
+        <p class="hint">(choose wisely... one of these is clearly superior)</p>
+      </section>
+
+      <!-- Q3 -->
+      <section class="step" data-step="3">
+        <div class="emoji">🌍</div>
+        <h1>Where shall we go?</h1>
+        <div class="answers">
+          <button class="btn btn-yes" data-answer="Lebanon">Lebanon <span>🇱🇧</span></button>
+          <button class="btn btn-dead" data-dead="uk">Other countries (like the UK) <span>✈️</span></button>
+        </div>
+        <p class="hint">(home is where the heart — and the food — is)</p>
+      </section>
+
+      <!-- Summary -->
+      <section class="step summary" data-step="4">
+        <div class="emoji big">🎉</div>
+        <h1 class="congrats">Congrats, it's a date!</h1>
+        <p class="sub">Here's the plan we just made together:</p>
+        <ul class="recap" id="recap"></ul>
+        <div class="seal">💗 See you there 💗</div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
